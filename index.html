@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Café Raíz: café artesanal de origen, tostado con propósito." />
+    <title>Café Raíz | Café artesanal</title>
+    <style>
+      :root {
+        --ink: #281a14;
+        --espresso: #4f2f23;
+        --cream: #fbf6ee;
+        --paper: #fffdf9;
+        --sun: #f0bb54;
+        --leaf: #486345;
+        --muted: #75665e;
+        --line: #e8ddd0;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      a { color: inherit; }
+      .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+      .eyebrow { color: var(--leaf); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+
+      header {
+        position: sticky; top: 0; z-index: 4;
+        border-bottom: 1px solid rgba(232, 221, 208, .8);
+        background: rgba(255, 253, 249, .91); backdrop-filter: blur(12px);
+      }
+      .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; }
+      .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 48% 48%; background: var(--leaf); color: #fff; font-family: sans-serif; font-size: 1rem; }
+      nav { display: flex; align-items: center; gap: 22px; font-size: .92rem; font-weight: 650; }
+      nav a { text-decoration: none; }
+      nav a:hover { color: var(--leaf); }
+
+      .button {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 45px;
+        padding: 0 20px; border: 1px solid var(--espresso); border-radius: 999px;
+        background: var(--espresso); color: #fff; font-size: .92rem; font-weight: 750; text-decoration: none;
+        transition: transform .2s ease, background .2s ease;
+      }
+      .button:hover { transform: translateY(-2px); background: #351c13; }
+      .button.light { background: transparent; color: var(--espresso); }
+
+      .hero { padding: clamp(54px, 8vw, 104px) 0 72px; overflow: hidden; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 6vw, 86px); }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.02; margin: 0; }
+      h1 { max-width: 670px; font-size: clamp(3.1rem, 7vw, 5.9rem); letter-spacing: -.055em; }
+      h1 em { color: var(--leaf); font-style: italic; }
+      .hero p { max-width: 520px; margin: 25px 0 30px; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero-notes { display: flex; gap: 26px; margin-top: 48px; }
+      .hero-notes strong { display: block; font: 700 1.15rem Georgia, serif; }
+      .hero-notes span { color: var(--muted); font-size: .82rem; }
+      .hero-image { min-height: 475px; position: relative; border-radius: 190px 190px 28px 28px; overflow: hidden; background: #c89359; box-shadow: 17px 18px 0 #ead4b3; }
+      .hero-image img { display: block; width: 100%; height: 100%; min-height: 475px; object-fit: cover; }
+      .hero-stamp { position: absolute; right: -4px; bottom: 28px; width: 138px; height: 138px; display: grid; place-items: center; border-radius: 50%; background: var(--sun); color: var(--espresso); text-align: center; font-weight: 900; font-size: .76rem; line-height: 1.28; transform: rotate(-12deg); box-shadow: 0 5px 0 rgba(79, 47, 35, .12); }
+
+      .benefits { padding: 25px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+      .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .benefit { display: flex; align-items: center; gap: 13px; font-size: .92rem; font-weight: 700; }
+      .benefit i { display: grid; flex: 0 0 38px; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #f5e6cb; color: var(--leaf); font-style: normal; }
+
+      section { padding: 96px 0; }
+      .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 36px; }
+      h2 { max-width: 660px; font-size: clamp(2.25rem, 4.3vw, 3.8rem); letter-spacing: -.04em; }
+      .section-head p { max-width: 360px; margin: 0; color: var(--muted); line-height: 1.6; }
+
+      .products { background: var(--paper); }
+      .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: transform .22s ease, box-shadow .22s ease; }
+      .card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(75, 44, 29, .1); }
+      .card img { display: block; width: 100%; height: 280px; object-fit: cover; }
+      .card-copy { padding: 23px; }
+      .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      h3 { font-size: 1.55rem; letter-spacing: -.025em; }
+      .price { color: var(--leaf); font-size: 1.02rem; font-weight: 850; white-space: nowrap; }
+      .card p { min-height: 48px; margin: 12px 0 18px; color: var(--muted); font-size: .91rem; line-height: 1.55; }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+      .tag { padding: 5px 9px; border-radius: 999px; background: #f4eee5; color: var(--espresso); font-size: .7rem; font-weight: 800; }
+
+      .story { background: var(--leaf); color: #fff; }
+      .story-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 8vw, 106px); align-items: center; }
+      .story-image { height: 400px; border-radius: 18px 115px 18px 115px; overflow: hidden; }
+      .story-image img { width: 100%; height: 100%; object-fit: cover; }
+      .story .eyebrow { color: #eed078; }
+      .story h2 { margin-top: 13px; }
+      .story p { max-width: 540px; color: #e5eee4; line-height: 1.75; }
+      .story-points { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+      .story-points b { display: block; color: #eed078; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+      .story-points span { font-size: .92rem; line-height: 1.45; }
+
+      .contact { padding: 92px 0; }
+      .contact-box { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: clamp(30px, 5vw, 60px); border-radius: 24px; background: #efd39c; }
+      .contact h2 { max-width: 550px; }
+      .contact p { color: #62402d; line-height: 1.6; }
+      .contact .button { background: var(--espresso); }
+      .contact small { display: block; max-width: 280px; margin-top: 12px; color: #785745; font-size: .75rem; }
+
+      footer { padding: 36px 0; border-top: 1px solid var(--line); background: var(--paper); }
+      .foot { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .82rem; }
+      .foot strong { color: var(--espresso); }
+
+      @media (max-width: 760px) {
+        nav a:not(.button) { display: none; }
+        .hero-grid, .story-grid { grid-template-columns: 1fr; }
+        .hero-image { min-height: 380px; max-width: 520px; }
+        .hero-image img { min-height: 380px; }
+        .benefit-grid, .product-grid { grid-template-columns: 1fr; }
+        .section-head, .contact-box { grid-template-columns: 1fr; display: grid; }
+        .section-head { align-items: start; }
+        .contact-box .button { justify-self: start; }
+      }
+
+      @media (max-width: 460px) {
+        .wrap { width: min(100% - 28px, 1120px); }
+        .nav { min-height: 64px; }
+        .hero { padding-top: 42px; }
+        .hero-notes { gap: 18px; }
+        .story-points { grid-template-columns: 1fr; }
+        section { padding: 70px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#inicio" aria-label="Café Raíz, inicio"><span class="mark">R</span> Café Raíz</a>
+        <nav aria-label="Navegación principal">
+          <a href="#productos">Productos</a>
+          <a href="#historia">Nuestra raíz</a>
+          <a class="button" href="#contacto">Contáctanos</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow">Café de origen · Tostado localmente</div>
+            <h1>Una pausa que sabe a <em>origen.</em></h1>
+            <p>En Café Raíz seleccionamos granos de pequeños caficultores y los tostamos en lotes pequeños para que cada taza cuente una historia auténtica.</p>
+            <div class="hero-actions">
+              <a class="button" href="#productos">Ver productos</a>
+              <a class="button light" href="#historia">Conoce nuestra historia</a>
+            </div>
+            <div class="hero-notes" aria-label="Datos destacados">
+              <div><strong>100%</strong><span>café colombiano</span></div>
+              <div><strong>Lotes</strong><span>tostados cada semana</span></div>
+              <div><strong>Desde $28k</strong><span>por bolsa</span></div>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Taza de café artesanal sobre una mesa cálida" />
+            <div class="hero-stamp">HECHO<br />CON<br />RAÍZ</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="benefits">
+        <div class="wrap benefit-grid">
+          <div class="benefit"><i>✦</i> Granos seleccionados con cuidado</div>
+          <div class="benefit"><i>☕</i> Tostión fresca y en lotes pequeños</div>
+          <div class="benefit"><i>◌</i> Empaque pensado para conservar aroma</div>
+        </div>
+      </div>
+
+      <section class="products" id="productos">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Nuestros favoritos</div>
+              <h2>Elige tu forma de disfrutar la raíz.</h2>
+            </div>
+            <p>Precios referenciales. Escríbenos para conocer disponibilidad, molienda y entregas.</p>
+          </div>
+          <div class="product-grid">
+            <article class="card">
+              <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Bolsa de café de especialidad junto a una taza" />
+              <div class="card-copy">
+                <div class="card-top"><h3>Sierra Dulce</h3><span class="price">$28.000</span></div>
+                <p>250 g · Perfil suave, notas de panela, cacao y frutos rojos.</p>
+                <div class="tags"><span class="tag">Suave</span><span class="tag">Filtrado</span><span class="tag">250 g</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Café espresso servido en una taza pequeña" />
+              <div class="card-copy">
+                <div class="card-top"><h3>Espresso Raíz</h3><span class="price">$32.000</span></div>
+                <p>340 g · Cuerpo cremoso, caramelo y un final intenso y limpio.</p>
+                <div class="tags"><span class="tag">Intenso</span><span class="tag">Espresso</span><span class="tag">340 g</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Café frío artesanal con hielo y granos de café" />
+              <div class="card-copy">
+                <div class="card-top"><h3>Cold Brew</h3><span class="price">$14.000</span></div>
+                <p>330 ml · Extracción en frío, refrescante y naturalmente dulce.</p>
+                <div class="tags"><span class="tag">Frío</span><span class="tag">Listo para tomar</span><span class="tag">330 ml</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="historia">
+        <div class="wrap story-grid">
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1461988320302-91bde64fc8e4?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Cultivo de café en una finca de montaña" />
+          </div>
+          <div>
+            <div class="eyebrow">Nuestro emprendimiento</div>
+            <h2>Del cultivo a tu ritual diario.</h2>
+            <p>Café Raíz nació para acercar café colombiano de calidad a quienes disfrutan los detalles. Trabajamos con productores aliados, respetamos cada proceso y tostamos con paciencia para resaltar lo mejor de cada origen.</p>
+            <div class="story-points">
+              <div><b>Origen</b><span>Granos de fincas cafeteras colombianas.</span></div>
+              <div><b>Propósito</b><span>Comprar con relaciones más directas y justas.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contacto">
+        <div class="wrap contact-box">
+          <div>
+            <div class="eyebrow">Hablemos de café</div>
+            <h2>¿Quieres pedir, regalar o servir Café Raíz?</h2>
+            <p>Escríbenos para conocer los productos disponibles, pedidos especiales y opciones para tu negocio.</p>
+          </div>
+          <div>
+            <a class="button" href="mailto:hola@caferaiz.example">hola@caferaiz.example</a>
+            <small>Correo de ejemplo. Reemplázalo por el correo real de tu emprendimiento antes de publicar.</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <div><strong>Café Raíz</strong> · Café artesanal de origen</div>
+        <div>© <span id="year"></span> Café Raíz</div>
+      </div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+</html>
+
